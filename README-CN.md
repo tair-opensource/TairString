@@ -616,9 +616,17 @@ cmake ../ && make -j
 ```
 ## 测试方法
 
-1. 修改`tests`目录下tairstring.tcl文件中的路径为`set testmodule [file your_path/tairstring_module.so]`
-2. 将`tests`目录下tairstring.tcl文件路径加入到redis的test_helper.tcl的all_tests中
-3. 在redis根目录下运行./runtest --single tairstring
+`tests/run.sh` 会编译模块，并在Redis源码的测试框架中运行 `tests/` 下的TCL测试。CI的每个任务都通过该脚本运行，因此本地运行与CI执行相同的步骤。Redis源码只会在 `.deps/` 下克隆并编译一次。
+
+```
+tests/run.sh                               # 所有测试，Redis 7.2
+tests/run.sh --server-ref 6.0              # 其他Redis分支或标签
+tests/run.sh --suite tairstring -- --baseport 25000   # 指定测试，附加runtest参数
+```
+
+依赖：C编译工具链、CMake 3.10+、git、Tcl 8.5+。
+
+手动运行：将测试文件中的 `your_path` 替换为 `tairstring_module.so` 所在目录，复制到Redis源码的 `tests/unit/type/` 下，运行 `./runtest --single unit/type/<suite>`。
 
 
 ## 客户端

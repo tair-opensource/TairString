@@ -208,7 +208,7 @@ Parameter Description：
  
 Return value:   
 > Type：String    
-> Succuss return OK    
+> Success return OK    
 
 Usage example:
 ```shell
@@ -570,7 +570,7 @@ Parameter Description：
 
 Return value：
 > Type：List\<String\>/List\<byte[]\>  
-> Succuss return value+version+flags  
+> Success return value+version+flags  
   
 Usage example:
 ```shell
@@ -606,9 +606,17 @@ then the tairstring_module.so library file will be generated in the lib director
 ```
 ## TEST
 
-1. Modify the path in the tairstring.tcl file in the `tests` directory to `set testmodule [file your_path/tairstring_module.so]`
-2. Add the path of the tairstring.tcl file in the `tests` directory to the all_tests of redis test_helper.tcl
-3. run ./runtest --single tairstring
+`tests/run.sh` builds the module and runs the TCL suites in `tests/` inside a Redis source tree's test framework. CI runs every job through it, so a local run executes the same steps as CI. The Redis tree is cloned and built once under `.deps/` and reused.
+
+```
+tests/run.sh                               # every suite against Redis 7.2
+tests/run.sh --server-ref 6.0              # another Redis branch or tag
+tests/run.sh --suite tairstring -- --baseport 25000   # one suite, extra runtest args
+```
+
+Requirements: a C toolchain, CMake 3.10+, git and Tcl 8.5+.
+
+To run a suite by hand instead: replace `your_path` in the suite with the directory of `tairstring_module.so`, copy it to `tests/unit/type/` in a Redis source tree and run `./runtest --single unit/type/<suite>`.
 
 
 ## Client

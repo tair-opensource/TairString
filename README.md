@@ -208,7 +208,7 @@ Parameter Description：
  
 Return value:   
 > Type：String    
-> Succuss return OK    
+> Success return OK    
 
 Usage example:
 ```shell
@@ -570,7 +570,7 @@ Parameter Description：
 
 Return value：
 > Type：List\<String\>/List\<byte[]\>  
-> Succuss return value+version+flags  
+> Success return value+version+flags  
   
 Usage example:
 ```shell

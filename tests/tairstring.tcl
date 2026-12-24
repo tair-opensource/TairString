@@ -1,4 +1,4 @@
-set testmodule [file normalize ../lib/tairstring_module.so]
+set testmodule [file normalize your_path/tairstring_module.so]
 
 start_server {tags {"ex_string"} overrides {bind 0.0.0.0}} {
     r module load $testmodule
